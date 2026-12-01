@@ -36,4 +36,4 @@ Give me each file separately to download, all for the same folder.
 | sw.js | The service worker: saves the app on the phone so it opens offline |
 | icon-192.png, icon-512.png | The app icons |
 
-To try it on your computer, download index.html and double-click it. To install it on your phone, it needs to be online at an https address, as in the course.
+[Try it live](https://jextrainc.github.io/zero-to-vibecoder-examples/part-6-vibecode/split-it/). To install it, open that page on your phone and add it to your home screen, as you did in Part 3.
