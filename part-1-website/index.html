@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sara | Events, bread and books</title>
+  <style>
+    :root { --ink: #1f2933; --soft: #52606d; --line: #e4e7eb; --accent: #2f855a; --accent-soft: #f0fff4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #ffffff; color: var(--ink); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    header, main, footer { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+    header { padding-top: 64px; padding-bottom: 32px; }
+    .hello { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    h1 { margin: 8px 0 12px; font-size: clamp(32px, 6vw, 46px); line-height: 1.15; }
+    .lead { margin: 0; font-size: 19px; color: var(--soft); max-width: 36em; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; }
+    nav a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    nav a:hover, nav a:focus-visible { text-decoration: underline; }
+    section { border-top: 1px solid var(--line); padding: 32px 0; }
+    h2 { margin: 0 0 12px; font-size: 24px; }
+    ul.books { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    ul.books li { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 16px; }
+    ul.books strong { display: block; }
+    .button { display: inline-block; margin-top: 8px; background: var(--accent); color: #ffffff; padding: 10px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; }
+    .button:hover, .button:focus-visible { background: #276749; }
+    footer { border-top: 1px solid var(--line); padding-top: 20px; padding-bottom: 40px; color: var(--soft); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="hello">Welcome</p>
+    <h1>Hi, I'm Sara.</h1>
+    <p class="lead">I plan community events by day and bake sourdough on weekends. This little site is where I share what I'm reading and how to reach me.</p>
+    <nav aria-label="Sections">
+      <a href="#about">About me</a>
+      <a href="#books">Favorite books</a>
+      <a href="#contact">Say hello</a>
+    </nav>
+  </header>
+  <main>
+    <section id="about">
+      <h2>About me</h2>
+      <p>I've organized everything from neighborhood clean-ups to a 300-person food festival. I love a good checklist, a quiet morning, and the smell of bread in the oven.</p>
+      <p>Right now I'm learning to build small apps with AI, one tiny project at a time.</p>
+    </section>
+    <section id="books">
+      <h2>Favorite books</h2>
+      <ul class="books">
+        <li><strong>Pride and Prejudice, by Jane Austen</strong>Sharp, funny and still true about people.</li>
+        <li><strong>The Hobbit, by J.R.R. Tolkien</strong>The best kind of adventure: one that starts at home.</li>
+        <li><strong>Salt, Fat, Acid, Heat, by Samin Nosrat</strong>The book that finally made cooking make sense to me.</li>
+      </ul>
+    </section>
+    <section id="contact">
+      <h2>Say hello</h2>
+      <p>Planning an event, or want to swap sourdough tips? I'd love to hear from you.</p>
+      <a class="button" href="mailto:sara@example.com">Email me</a>
+    </section>
+  </main>
+  <footer>
+    <p>Built with Claude. Sara is made up: this is an example for the Zero to Vibecoder course.</p>
+  </footer>
+</body>
+</html>
