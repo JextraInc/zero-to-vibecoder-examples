@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <title>Split It</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <style>
+    :root { --ink: #111827; --soft: #4b5563; --line: #d1d5db; --accent: #2563eb; --accent-dark: #1d4ed8; --accent-soft: #eff6ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #ffffff; color: var(--ink); font: 18px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 460px; margin: 0 auto; padding: 24px 16px 40px; }
+    h1 { margin: 0 0 4px; font-size: 30px; }
+    .tagline { margin: 0 0 24px; color: var(--soft); }
+    label, .label { display: block; font-weight: 600; margin: 20px 0 8px; }
+    .money { display: flex; align-items: center; border: 2px solid var(--line); border-radius: 14px; padding: 0 14px; }
+    .money:focus-within { border-color: var(--accent); }
+    .money span { color: var(--soft); font-size: 22px; }
+    input { font: inherit; font-size: 24px; border: 0; outline: 0; width: 100%; padding: 12px 8px; background: transparent; color: var(--ink); }
+    .tips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    button { font: inherit; font-weight: 600; border-radius: 14px; border: 2px solid var(--accent); background: #ffffff; color: var(--accent); padding: 12px 0; cursor: pointer; }
+    button[aria-pressed="true"] { background: var(--accent); color: #ffffff; }
+    button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+    .custom { margin-top: 8px; }
+    .custom[hidden] { display: none; }
+    .people { display: flex; align-items: center; gap: 12px; }
+    .people button { width: 56px; height: 56px; font-size: 26px; padding: 0; }
+    .people output { min-width: 3ch; text-align: center; font-size: 28px; font-weight: 700; }
+    .result { margin-top: 28px; background: var(--accent-soft); border-radius: 18px; padding: 20px; }
+    .result p { margin: 0; display: flex; justify-content: space-between; gap: 12px; color: var(--soft); }
+    .result p + p { margin-top: 6px; }
+    .result .each { margin-top: 14px; padding-top: 14px; border-top: 1px solid #bfdbfe; color: var(--ink); font-size: 22px; font-weight: 700; }
+    .result .each[hidden] { display: none; }
+    .note { margin-top: 16px; font-size: 14px; color: var(--soft); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Split It</h1>
+    <p class="tagline">Split the bill and the tip, fairly.</p>
+
+    <label for="bill">Bill total</label>
+    <div class="money"><span aria-hidden="true">$</span><input id="bill" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00"></div>
+
+    <div class="label" id="tipLabel">Tip</div>
+    <div class="tips" role="group" aria-labelledby="tipLabel">
+      <button type="button" data-tip="10" aria-pressed="false">10%</button>
+      <button type="button" data-tip="15" aria-pressed="false">15%</button>
+      <button type="button" data-tip="20" aria-pressed="false">20%</button>
+      <button type="button" data-tip="custom" aria-pressed="false">Other</button>
+    </div>
+    <div class="money custom" id="customBox" hidden>
+      <input id="customTip" type="text" inputmode="decimal" autocomplete="off" placeholder="Tip" aria-label="Your own tip, in percent"><span aria-hidden="true">%</span>
+    </div>
+
+    <div class="label" id="peopleLabel">People paying</div>
+    <div class="people" role="group" aria-labelledby="peopleLabel">
+      <button type="button" id="fewer" aria-label="One fewer person">&minus;</button>
+      <output id="people" aria-live="polite">2</output>
+      <button type="button" id="more" aria-label="One more person">+</button>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <p><span>Tip</span><span id="tipAmount">$0.00</span></p>
+      <p><span>Total with tip</span><span id="total">$0.00</span></p>
+      <p class="each" id="eachRow"><span>Each person pays</span><span id="each">$0.00</span></p>
+    </div>
+    <p class="note">Each share is rounded up to the cent, so the bill is always covered.</p>
+  </main>
+
+  <script>
+    (function () {
+      var bill = document.getElementById("bill");
+      var customBox = document.getElementById("customBox");
+      var customTip = document.getElementById("customTip");
+      var peopleOut = document.getElementById("people");
+      var tipButtons = Array.prototype.slice.call(document.querySelectorAll("[data-tip]"));
+      var people = 2;
+      var tipChoice = "15";
+
+      function readNumber(text) {
+        var value = parseFloat(String(text).replace(/[^0-9.]/g, ""));
+        return isFinite(value) && value > 0 ? value : 0;
+      }
+
+      function money(cents) {
+        return "$" + (cents / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      }
+
+      function tipPercent() {
+        return tipChoice === "custom" ? readNumber(customTip.value) : Number(tipChoice);
+      }
+
+      function remember() {
+        try { localStorage.setItem("split-it-tip", JSON.stringify({ choice: tipChoice, custom: customTip.value })); } catch (error) {}
+      }
+
+      function recall() {
+        try {
+          var saved = JSON.parse(localStorage.getItem("split-it-tip") || "null");
+          if (saved && ["10", "15", "20", "custom"].indexOf(saved.choice) !== -1) {
+            tipChoice = saved.choice;
+            customTip.value = saved.custom || "";
+          }
+        } catch (error) {}
+      }
+
+      function update() {
+        var billCents = Math.round(readNumber(bill.value) * 100);
+        var tipCents = Math.round(billCents * tipPercent() / 100);
+        var totalCents = billCents + tipCents;
+        tipButtons.forEach(function (button) {
+          button.setAttribute("aria-pressed", String(button.getAttribute("data-tip") === tipChoice));
+        });
+        customBox.hidden = tipChoice !== "custom";
+        peopleOut.textContent = String(people);
+        document.getElementById("fewer").disabled = people <= 1;
+        document.getElementById("tipAmount").textContent = money(tipCents);
+        document.getElementById("total").textContent = money(totalCents);
+        document.getElementById("each").textContent = money(Math.ceil(totalCents / people));
+        document.getElementById("eachRow").hidden = people === 1;
+      }
+
+      tipButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          tipChoice = button.getAttribute("data-tip");
+          remember();
+          update();
+          if (tipChoice === "custom") customTip.focus();
+        });
+      });
+      bill.addEventListener("input", update);
+      customTip.addEventListener("input", function () { remember(); update(); });
+      document.getElementById("fewer").addEventListener("click", function () { if (people > 1) { people -= 1; update(); } });
+      document.getElementById("more").addEventListener("click", function () { if (people < 50) { people += 1; update(); } });
+
+      recall();
+      update();
+
+      if ("serviceWorker" in navigator && location.protocol === "https:") {
+        navigator.serviceWorker.register("sw.js");
+      }
+    })();
+  </script>
+</body>
+</html>
