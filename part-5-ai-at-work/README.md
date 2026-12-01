@@ -1,6 +1,6 @@
 # Part 5: AI at work
 
-Made-up files for practising everyday office work with Claude. Download a file, then drag it into a chat, or open it and paste its contents.
+Made-up files for practicing everyday office work with Claude. Download a file, then drag it into a chat, or open it and paste its contents.
 
 | File | Use it for |
 | --- | --- |
