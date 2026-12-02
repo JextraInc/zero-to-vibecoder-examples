@@ -85,6 +85,13 @@ Right now: [what happens now].
 Keep everything else the same, and give me the complete updated index.html.
 ```
 
+### Ask Claude Code for a change (Claude Pro and higher; pick your repo first)
+
+```text
+One change to my website, please: [what should be different].
+Keep everything else the same.
+```
+
 ### Report a problem
 
 ```text
@@ -211,4 +218,48 @@ It's the end of my week. Using my calendar and email, tell me what I got done, w
 
 ```text
 Search the web. What changed in AI tools in the past month that matters for someone who [your job, in a few words]? Only include things I could start using now, on a free or standard plan. Give me links and dates, and keep it under 200 words.
+```
+
+## Your own project (Part 9)
+
+### Say your task in one sentence
+
+```text
+Every [how often], I [the task], which takes me about [how long]. I'd like AI to [the part you want to hand over].
+```
+
+### Let Claude interview you for a brief
+
+```text
+I want to hand one task from my job to AI. Interview me to write a one-page brief for it.
+Ask one question at a time about what starts the task, what I work from, each step, what the finished result looks like, how I check it, and what must never happen.
+Then write the brief with these headings: Goal, Inputs, Steps, Output, Checks, Never.
+My task: [your sentence from the last lesson]
+```
+
+### Pick the simplest tool
+
+```text
+Here's the brief for a task I want to automate:
+[paste your brief]
+Which is the simplest tool for it: a saved prompt, a project, a skill, a connector, a small app or a scheduled task? Explain in two sentences, in plain words.
+```
+
+### Make a safe sample
+
+```text
+Make a realistic sample of [what I start from, like rough meeting notes] for the task in this brief, with made-up names, dates and numbers. Include one or two awkward bits, like a missing date or an unclear owner.
+[paste your brief]
+```
+
+### Run your task in its project
+
+```text
+Do the task in my instructions on the sample in this project. Then list anything you weren't sure about.
+```
+
+### Write a how-to card
+
+```text
+Write a short how-to card for this automation, for a colleague who has never used it. Use these headings: What it's for, What to give it, What you get back, How to check it, Never. Keep it under 120 words.
 ```
