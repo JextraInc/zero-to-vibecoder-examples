@@ -12,6 +12,11 @@ Sample files and finished examples for the Zero to Vibecoder course, a beginner'
 | [skills](skills) | Parts 4 and 5 | Two ready-made skills you can add to Claude |
 | [prompts.md](prompts.md) | Every part | Every prompt template in the course, ready to copy |
 
+## See them live
+
+- [Sara's example website](https://jextrainc.github.io/zero-to-vibecoder-examples/part-1-website/)
+- [Split It](https://jextrainc.github.io/zero-to-vibecoder-examples/part-6-vibecode/split-it/): open it on your phone to install it
+
 ## How to download a file
 
 1. Click the file's name to open it.

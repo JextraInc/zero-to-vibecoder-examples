@@ -10,4 +10,4 @@ Look: calm and modern, a white background and one green accent color
 Make it a single file called index.html that I can download, and show me a preview.
 ```
 
-To see it, download index.html and double-click it. Yours will look different, and that's the point: describe what you want, and Claude builds it.
+[See it live](https://jextrainc.github.io/zero-to-vibecoder-examples/part-1-website/). Yours will look different, and that's the point: describe what you want, and Claude builds it.
