@@ -9,6 +9,7 @@ Sample files and finished examples for the Zero to Vibecoder course, a beginner'
 | [part-5-ai-at-work](part-5-ai-at-work) | Part 5: AI at work | October expenses with three hidden problems, rough notes for a memo, and notes for a weekly update |
 | [part-6-vibecode](part-6-vibecode) | Part 6: Vibecode an app | Split It, a bill splitter built from a one-paragraph spec, ready to install on a phone |
 | [part-7-agents](part-7-agents) | Part 7: Agents and your AI chief of staff | A brief template, a team-of-agents exercise and chief of staff instructions |
+| [part-9-own-project](part-9-own-project) | Part 9: Automate a task from your job | A finished brief, sample notes to test it on and a how-to card, for a meeting minutes helper |
 | [skills](skills) | Parts 4 and 5 | Two ready-made skills you can add to Claude |
 | [prompts.md](prompts.md) | Every part | Every prompt template in the course, ready to copy |
 
